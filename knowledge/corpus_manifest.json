@@ -1,0 +1,619 @@
+{
+  "corpus_name": "AgilePulse delivery intelligence synthetic knowledge corpus",
+  "source_dataset": "agile_delivery_data.csv",
+  "document_count": 60,
+  "validation": {
+    "unique_document_ids": true,
+    "sprint_scoped_documents": 54,
+    "team_sprint_combinations": 18,
+    "document_types": {
+      "agreement": 3,
+      "delivery": 18,
+      "playbook": 3,
+      "retrospective": 18,
+      "risk": 18
+    }
+  },
+  "documents": [
+    {
+      "document_id": "RET-NVA-01",
+      "file_path": "knowledge/retrospectives/ret-nva-01.md",
+      "title": "Nova Sprint 01 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-01",
+      "file_path": "knowledge/delivery_summaries/del-nva-01.md",
+      "title": "Nova Sprint 01 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-01",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-01.md",
+      "title": "Nova Sprint 01 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-NVA-02",
+      "file_path": "knowledge/retrospectives/ret-nva-02.md",
+      "title": "Nova Sprint 02 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-02",
+      "file_path": "knowledge/delivery_summaries/del-nva-02.md",
+      "title": "Nova Sprint 02 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-02",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-02.md",
+      "title": "Nova Sprint 02 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-NVA-03",
+      "file_path": "knowledge/retrospectives/ret-nva-03.md",
+      "title": "Nova Sprint 03 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-03",
+      "file_path": "knowledge/delivery_summaries/del-nva-03.md",
+      "title": "Nova Sprint 03 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-03",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-03.md",
+      "title": "Nova Sprint 03 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-NVA-04",
+      "file_path": "knowledge/retrospectives/ret-nva-04.md",
+      "title": "Nova Sprint 04 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-04",
+      "file_path": "knowledge/delivery_summaries/del-nva-04.md",
+      "title": "Nova Sprint 04 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-04",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-04.md",
+      "title": "Nova Sprint 04 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-NVA-05",
+      "file_path": "knowledge/retrospectives/ret-nva-05.md",
+      "title": "Nova Sprint 05 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-05",
+      "file_path": "knowledge/delivery_summaries/del-nva-05.md",
+      "title": "Nova Sprint 05 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-05",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-05.md",
+      "title": "Nova Sprint 05 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-NVA-06",
+      "file_path": "knowledge/retrospectives/ret-nva-06.md",
+      "title": "Nova Sprint 06 Retrospective",
+      "team": "Nova",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-NVA-06",
+      "file_path": "knowledge/delivery_summaries/del-nva-06.md",
+      "title": "Nova Sprint 06 Delivery Summary",
+      "team": "Nova",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-NVA-06",
+      "file_path": "knowledge/risk_dependency_reports/risk-nva-06.md",
+      "title": "Nova Sprint 06 Risk and Dependency Report",
+      "team": "Nova",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-01",
+      "file_path": "knowledge/retrospectives/ret-phx-01.md",
+      "title": "Phoenix Sprint 01 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-01",
+      "file_path": "knowledge/delivery_summaries/del-phx-01.md",
+      "title": "Phoenix Sprint 01 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-01",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-01.md",
+      "title": "Phoenix Sprint 01 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-02",
+      "file_path": "knowledge/retrospectives/ret-phx-02.md",
+      "title": "Phoenix Sprint 02 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-02",
+      "file_path": "knowledge/delivery_summaries/del-phx-02.md",
+      "title": "Phoenix Sprint 02 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-02",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-02.md",
+      "title": "Phoenix Sprint 02 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-03",
+      "file_path": "knowledge/retrospectives/ret-phx-03.md",
+      "title": "Phoenix Sprint 03 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-03",
+      "file_path": "knowledge/delivery_summaries/del-phx-03.md",
+      "title": "Phoenix Sprint 03 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-03",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-03.md",
+      "title": "Phoenix Sprint 03 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-04",
+      "file_path": "knowledge/retrospectives/ret-phx-04.md",
+      "title": "Phoenix Sprint 04 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-04",
+      "file_path": "knowledge/delivery_summaries/del-phx-04.md",
+      "title": "Phoenix Sprint 04 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-04",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-04.md",
+      "title": "Phoenix Sprint 04 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-05",
+      "file_path": "knowledge/retrospectives/ret-phx-05.md",
+      "title": "Phoenix Sprint 05 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-05",
+      "file_path": "knowledge/delivery_summaries/del-phx-05.md",
+      "title": "Phoenix Sprint 05 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-05",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-05.md",
+      "title": "Phoenix Sprint 05 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-PHX-06",
+      "file_path": "knowledge/retrospectives/ret-phx-06.md",
+      "title": "Phoenix Sprint 06 Retrospective",
+      "team": "Phoenix",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-PHX-06",
+      "file_path": "knowledge/delivery_summaries/del-phx-06.md",
+      "title": "Phoenix Sprint 06 Delivery Summary",
+      "team": "Phoenix",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-PHX-06",
+      "file_path": "knowledge/risk_dependency_reports/risk-phx-06.md",
+      "title": "Phoenix Sprint 06 Risk and Dependency Report",
+      "team": "Phoenix",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-01",
+      "file_path": "knowledge/retrospectives/ret-ttn-01.md",
+      "title": "Titan Sprint 01 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-01",
+      "file_path": "knowledge/delivery_summaries/del-ttn-01.md",
+      "title": "Titan Sprint 01 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-01",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-01.md",
+      "title": "Titan Sprint 01 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 01",
+      "date": "2026-09-20",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-02",
+      "file_path": "knowledge/retrospectives/ret-ttn-02.md",
+      "title": "Titan Sprint 02 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-02",
+      "file_path": "knowledge/delivery_summaries/del-ttn-02.md",
+      "title": "Titan Sprint 02 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-02",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-02.md",
+      "title": "Titan Sprint 02 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 02",
+      "date": "2026-10-04",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-03",
+      "file_path": "knowledge/retrospectives/ret-ttn-03.md",
+      "title": "Titan Sprint 03 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-03",
+      "file_path": "knowledge/delivery_summaries/del-ttn-03.md",
+      "title": "Titan Sprint 03 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-03",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-03.md",
+      "title": "Titan Sprint 03 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 03",
+      "date": "2026-10-18",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-04",
+      "file_path": "knowledge/retrospectives/ret-ttn-04.md",
+      "title": "Titan Sprint 04 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-04",
+      "file_path": "knowledge/delivery_summaries/del-ttn-04.md",
+      "title": "Titan Sprint 04 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-04",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-04.md",
+      "title": "Titan Sprint 04 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 04",
+      "date": "2026-11-01",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-05",
+      "file_path": "knowledge/retrospectives/ret-ttn-05.md",
+      "title": "Titan Sprint 05 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-05",
+      "file_path": "knowledge/delivery_summaries/del-ttn-05.md",
+      "title": "Titan Sprint 05 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-05",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-05.md",
+      "title": "Titan Sprint 05 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 05",
+      "date": "2026-11-15",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RET-TTN-06",
+      "file_path": "knowledge/retrospectives/ret-ttn-06.md",
+      "title": "Titan Sprint 06 Retrospective",
+      "team": "Titan",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "retrospective",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "DEL-TTN-06",
+      "file_path": "knowledge/delivery_summaries/del-ttn-06.md",
+      "title": "Titan Sprint 06 Delivery Summary",
+      "team": "Titan",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "delivery",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "RISK-TTN-06",
+      "file_path": "knowledge/risk_dependency_reports/risk-ttn-06.md",
+      "title": "Titan Sprint 06 Risk and Dependency Report",
+      "team": "Titan",
+      "sprint": "Sprint 06",
+      "date": "2026-11-29",
+      "document_type": "risk",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "AGR-NVA-01",
+      "file_path": "knowledge/working_agreements/agr-nva-01.md",
+      "title": "Nova Team Working Agreement",
+      "team": "Nova",
+      "sprint": null,
+      "date": "2026-12-01",
+      "document_type": "agreement",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "PLAY-NVA-01",
+      "file_path": "knowledge/improvement_playbooks/play-nva-01.md",
+      "title": "Nova Agile Improvement Playbook",
+      "team": "Nova",
+      "sprint": null,
+      "date": "2026-12-02",
+      "document_type": "playbook",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "AGR-PHX-01",
+      "file_path": "knowledge/working_agreements/agr-phx-01.md",
+      "title": "Phoenix Team Working Agreement",
+      "team": "Phoenix",
+      "sprint": null,
+      "date": "2026-12-01",
+      "document_type": "agreement",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "PLAY-PHX-01",
+      "file_path": "knowledge/improvement_playbooks/play-phx-01.md",
+      "title": "Phoenix Agile Improvement Playbook",
+      "team": "Phoenix",
+      "sprint": null,
+      "date": "2026-12-02",
+      "document_type": "playbook",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "AGR-TTN-01",
+      "file_path": "knowledge/working_agreements/agr-ttn-01.md",
+      "title": "Titan Team Working Agreement",
+      "team": "Titan",
+      "sprint": null,
+      "date": "2026-12-01",
+      "document_type": "agreement",
+      "provenance": "synthetic_csv_grounded"
+    },
+    {
+      "document_id": "PLAY-TTN-01",
+      "file_path": "knowledge/improvement_playbooks/play-ttn-01.md",
+      "title": "Titan Agile Improvement Playbook",
+      "team": "Titan",
+      "sprint": null,
+      "date": "2026-12-02",
+      "document_type": "playbook",
+      "provenance": "synthetic_csv_grounded"
+    }
+  ]
+}

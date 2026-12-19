@@ -1,0 +1,34 @@
+{
+  "reviewer": "AI-assisted qualitative reviewer; not an independent human assessor",
+  "scope": {
+    "hybrid_questions": 25,
+    "answerable_questions": 20,
+    "successful_answered_responses_assessed": 10,
+    "successful_answered_responses_unavailable": 0,
+    "chunk_reconstruction_method": "Each cited chunk was reconstructed from the corpus document identified by document_id and the unique section recorded in the citation metadata. The V2 workflow does not chunk source documents; it passes Pinecone's stored chunk_text into evidence preparation. Assessment uses the mapped section text only, never the entire document."
+  },
+  "conditional_answer_quality": {
+    "faithfulness": {"supported_claims": 34, "assessable_material_claims": 39, "score": 0.871795, "definition": "Supported assessable material claims divided by all assessable material claims. Contradicted claims: 0; unsupported claims: 5; unverifiable claims are excluded."},
+    "answer_relevance": {"score_sum": 6.5, "responses": 10, "mean": 0.65, "distribution": {"1.0": 3, "0.5": 7, "0.0": 0}},
+    "factual_citation_accuracy": {"supported_claim_citation_associations": 51, "assessable_claim_citation_associations": 60, "score": 0.85, "definition": "Citation support was checked against the exact cited section chunk. This is factual support, not structural citation validation."},
+    "citation_completeness": {"appropriately_supported_cited_claims": 35, "material_claims": 39, "score": 0.897436, "definition": "Material claims with an appropriate supporting inline citation divided by all material claims."},
+    "expected_key_fact_coverage": {"correctly_addressed": 23, "expected_key_facts": 50, "score": 0.46, "definition": "Expected facts correctly addressed by the generated answer; not a claim that omitted facts are false."},
+    "uncertainty_handling": {"appropriate": 3, "needs_minor_qualification": 6, "inadequate": 1, "note": "The most common issue was presenting synthetic advice or hypotheses without explicitly marking them synthetic. SEM-05 and MUL-02 handled uncertainty clearly."}
+  },
+  "end_to_end_task_effectiveness": {
+    "denominator": 20,
+    "successful_answered": 10,
+    "unexpected_refusals": 5,
+    "citation_validation_errors": 5,
+    "assessment_errors": 0,
+    "answer_delivery_rate": 0.5,
+    "quality_assessment_coverage": "10/10 successful answers assessed; the 10 answerable questions without a usable answer have no answer text to score and are not assigned invented quality scores.",
+    "note": "Conditional quality metrics above describe only delivered ANSWERED responses. They must not be read as end-to-end quality across all answerable questions."
+  },
+  "quality_target_comparison": {
+    "numeric_targets_found": false,
+    "result": "No numeric quality targets were found in the inspected repository. Against the workflow's qualitative requirements, citation use and evidence grounding are generally strong but not complete; relevance and expected-key-fact coverage are materially limited; qualification of synthetic guidance is inconsistent."
+  },
+  "unavailable_or_not_scored": ["Factual correctness beyond supplied evidence", "Human preference", "Semantic quality of unanswered questions", "Any causal claim not established by cited evidence"],
+  "limitations": ["This is an AI-assisted review, not an independent human assessment.", "Claim segmentation and the distinction between material and ancillary claims require judgment.", "The review assessed only V2 Hybrid ANSWERED responses and did not issue webhook or LLM requests.", "Structural citation validation was not used as evidence of factual citation accuracy."]
+}

@@ -1,0 +1,227 @@
+{
+  "run_configuration": {
+    "planned_total": 35,
+    "execution": "sequential",
+    "retrieval_modes": [
+      "dense",
+      "bm25",
+      "hybrid"
+    ],
+    "baseline_question_ids": [
+      "HIS-01",
+      "KW-01",
+      "MUL-01",
+      "REF-01",
+      "SEM-01"
+    ],
+    "baseline_rationale": {
+      "SEM-01": "Paraphrased semantic delivery-friction query requiring two Titan Sprint 06 documents.",
+      "KW-01": "Exact CX-1014 work-item lookup testing lexical precision.",
+      "MUL-01": "Multi-document comparison across Nova Sprint 05 and Titan Sprint 06.",
+      "HIS-01": "Historical recommendation connecting a Titan playbook to a risk report.",
+      "REF-01": "Unsupported causal-attribution question testing refusal-first behaviour."
+    }
+  },
+  "like_for_like_baseline": {
+    "dense": {
+      "label": "baseline_dense",
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "technical_successful_runs": 5,
+      "failed_runs": 0,
+      "outcome_counts": {
+        "successful_answer": 3,
+        "unexpected_refusal": 1,
+        "valid_refusal": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_5": 0.625,
+        "hit_rate_at_5": 0.75,
+        "mrr_at_5": 0.75,
+        "eligible_answerable_runs": 4,
+        "answerable_runs": 4,
+        "coverage": 1.0,
+        "unavailable_reasons": {},
+        "definition": "Recall@5 and Hit Rate@5 use de-duplicated document IDs from only the first five chunks. MRR@5 uses the original rank of the first relevant chunk."
+      },
+      "refusal_accuracy": {
+        "correct_valid_refusals": 1,
+        "refusal_cases": 1,
+        "rate": 1.0
+      },
+      "answerable_question_response_rate": {
+        "answered": 3,
+        "answerable_cases": 4,
+        "rate": 0.75
+      },
+      "structural_citation_validation": {
+        "passed": 3,
+        "observed": 3,
+        "pass_rate": 1.0,
+        "note": "Structural validation does not establish factual citation accuracy."
+      },
+      "technical_success_rate": 1.0,
+      "latency_seconds": {
+        "sample_size": 5,
+        "mean": 7.1022434,
+        "median": 7.534263,
+        "p95": 8.725299,
+        "p95_method": "nearest-rank: sorted values at ceil(0.95 * n), one-based"
+      }
+    },
+    "bm25": {
+      "label": "baseline_bm25",
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "technical_successful_runs": 5,
+      "failed_runs": 0,
+      "outcome_counts": {
+        "assessment_error": 2,
+        "citation_validation_error": 1,
+        "successful_answer": 1,
+        "valid_refusal": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_5": 0.4375,
+        "hit_rate_at_5": 0.75,
+        "mrr_at_5": 0.4375,
+        "eligible_answerable_runs": 4,
+        "answerable_runs": 4,
+        "coverage": 1.0,
+        "unavailable_reasons": {},
+        "definition": "Recall@5 and Hit Rate@5 use de-duplicated document IDs from only the first five chunks. MRR@5 uses the original rank of the first relevant chunk."
+      },
+      "refusal_accuracy": {
+        "correct_valid_refusals": 1,
+        "refusal_cases": 1,
+        "rate": 1.0
+      },
+      "answerable_question_response_rate": {
+        "answered": 1,
+        "answerable_cases": 4,
+        "rate": 0.25
+      },
+      "structural_citation_validation": {
+        "passed": 1,
+        "observed": 2,
+        "pass_rate": 0.5,
+        "note": "Structural validation does not establish factual citation accuracy."
+      },
+      "technical_success_rate": 1.0,
+      "latency_seconds": {
+        "sample_size": 5,
+        "mean": 5.85556,
+        "median": 5.06056,
+        "p95": 8.43681,
+        "p95_method": "nearest-rank: sorted values at ceil(0.95 * n), one-based"
+      }
+    },
+    "hybrid": {
+      "label": "baseline_hybrid",
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "technical_successful_runs": 5,
+      "failed_runs": 0,
+      "outcome_counts": {
+        "assessment_error": 1,
+        "successful_answer": 2,
+        "unexpected_refusal": 1,
+        "valid_refusal": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_5": 0.4375,
+        "hit_rate_at_5": 0.75,
+        "mrr_at_5": 0.5,
+        "eligible_answerable_runs": 4,
+        "answerable_runs": 4,
+        "coverage": 1.0,
+        "unavailable_reasons": {},
+        "definition": "Recall@5 and Hit Rate@5 use de-duplicated document IDs from only the first five chunks. MRR@5 uses the original rank of the first relevant chunk."
+      },
+      "refusal_accuracy": {
+        "correct_valid_refusals": 1,
+        "refusal_cases": 1,
+        "rate": 1.0
+      },
+      "answerable_question_response_rate": {
+        "answered": 2,
+        "answerable_cases": 4,
+        "rate": 0.5
+      },
+      "structural_citation_validation": {
+        "passed": 2,
+        "observed": 2,
+        "pass_rate": 1.0,
+        "note": "Structural validation does not establish factual citation accuracy."
+      },
+      "technical_success_rate": 1.0,
+      "latency_seconds": {
+        "sample_size": 5,
+        "mean": 6.324925,
+        "median": 5.272571,
+        "p95": 8.663241,
+        "p95_method": "nearest-rank: sorted values at ceil(0.95 * n), one-based"
+      }
+    }
+  },
+  "comprehensive_hybrid": {
+    "label": "hybrid_all_25",
+    "planned_runs": 25,
+    "completed_runs": 25,
+    "technical_successful_runs": 25,
+    "failed_runs": 0,
+    "outcome_counts": {
+      "assessment_error": 3,
+      "citation_validation_error": 3,
+      "successful_answer": 9,
+      "unexpected_refusal": 5,
+      "valid_refusal": 5
+    },
+    "retrieval_metrics": {
+      "recall_at_5": 0.49083333333333334,
+      "hit_rate_at_5": 0.8,
+      "mrr_at_5": 0.5283333333333333,
+      "eligible_answerable_runs": 20,
+      "answerable_runs": 20,
+      "coverage": 1.0,
+      "unavailable_reasons": {},
+      "definition": "Recall@5 and Hit Rate@5 use de-duplicated document IDs from only the first five chunks. MRR@5 uses the original rank of the first relevant chunk."
+    },
+    "refusal_accuracy": {
+      "correct_valid_refusals": 5,
+      "refusal_cases": 5,
+      "rate": 1.0
+    },
+    "answerable_question_response_rate": {
+      "answered": 9,
+      "answerable_cases": 20,
+      "rate": 0.45
+    },
+    "structural_citation_validation": {
+      "passed": 9,
+      "observed": 12,
+      "pass_rate": 0.75,
+      "note": "Structural validation does not establish factual citation accuracy."
+    },
+    "technical_success_rate": 1.0,
+    "latency_seconds": {
+      "sample_size": 25,
+      "mean": 6.45433276,
+      "median": 5.654783,
+      "p95": 8.663241,
+      "p95_method": "nearest-rank: sorted values at ceil(0.95 * n), one-based"
+    }
+  },
+  "quality_metrics_pending": [
+    "faithfulness",
+    "semantic_answer_relevance",
+    "factual_answer_correctness",
+    "factual_citation_accuracy",
+    "citation_entailment/completeness"
+  ],
+  "caveats": [
+    "A valid refusal is not a technical failure.",
+    "Structural citation validation is not factual citation accuracy.",
+    "Baseline latency statistics are indicative because each mode has only five requests."
+  ]
+}

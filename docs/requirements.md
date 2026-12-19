@@ -2,7 +2,7 @@
 
 ## Initial wireframe
 
-![Hand-drawn high-level dashboard wireframe](assets/agilepulse-wireframe.png)
+![Hand-drawn high-level dashboard wireframe](agilepulse-wireframe.png)
 
 ## 1. Purpose and scope
 Build a functional, locally runnable dashboard for startup founders, engineering leads, Scrum Masters and delivery managers. Turn raw Agile delivery CSV data into reliable, interactive insights about predictability, flow, quality and delivery risks. Use AI-native, iterative development with Codex in VS Code. Publish the finished prototype to GitHub.

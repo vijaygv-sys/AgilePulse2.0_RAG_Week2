@@ -1,0 +1,184 @@
+{
+  "name": "AgilePulse-WF01-Knowledge-Ingestion",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -176
+      ],
+      "id": "99b32515-f972-4dee-91a4-f1bddbd6124e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/knowledge/**/*.md",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -368,
+        -176
+      ],
+      "id": "7cc27bc4-d3f6-4074-a692-194388129829",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "destinationKey": "text",
+        "options": {
+          "encoding": "utf8"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -176
+      ],
+      "id": "51b3cdd5-c585-4887-9c5d-df5bfac0b646",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\nconst documentIds = new Set();\n\nfor (const item of $input.all()) {\n\n  const raw = String(item.json.text || '')\n    .replace(/\\r\\n/g, '\\n')\n    .trim();\n\n  const match = raw.match(\n    /^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n([\\s\\S]*)$/\n  );\n\n  if (!match) {\n    throw new Error('Document metadata not found');\n  }\n\n  const metadata = {};\n\n  for (const line of match[1].split('\\n')) {\n    const separator = line.indexOf(':');\n\n    if (separator > 0) {\n      const key = line.slice(0, separator).trim();\n      const value = line.slice(separator + 1)\n        .trim()\n        .replace(/^[\"']|[\"']$/g, '');\n\n      metadata[key] = value;\n    }\n  }\n\n  const required = [\n    'document_id', 'title', 'team',\n    'sprint', 'date', 'document_type',\n    'provenance'\n  ];\n\n  for (const key of required) {\n    if (!metadata[key]) {\n      throw new Error(`Missing metadata: ${key}`);\n    }\n  }\n\n  if (documentIds.has(metadata.document_id)) {\n    throw new Error(\n      `Duplicate document: ${metadata.document_id}`\n    );\n  }\n\n  documentIds.add(metadata.document_id);\n\n  const body = match[2]\n    .replace(/^#\\s+.*\\n/, '')\n    .replace(/\\n{3,}/g, '\\n\\n')\n    .trim();\n\n  const sections = body.split(/(?=^##\\s+)/m);\n\n  let chunkNumber = 0;\n\n  for (const section of sections) {\n\n    const cleanSection = section.trim();\n\n    if (!cleanSection) continue;\n\n    const headingMatch = cleanSection.match(\n      /^##\\s+(.+)$/\n      + ''\n    );\n\n    const heading = cleanSection\n      .split('\\n')[0]\n      .replace(/^##\\s+/, '')\n      .trim();\n\n    if (\n      heading.toLowerCase() === 'record' ||\n      heading.toLowerCase() === 'lesson for retrieval'\n    ) {\n      continue;\n    }\n\n    chunkNumber++;\n\n    const chunkId =\n      `${metadata.document_id}-${String(chunkNumber)\n        .padStart(2, '0')}`;\n\n    const chunkText = [\n      `Title: ${metadata.title}`,\n      `Document ID: ${metadata.document_id}`,\n      `Team: ${metadata.team}`,\n      `Sprint: ${metadata.sprint === 'null'\n        ? 'All sprints' : metadata.sprint}`,\n      `Document type: ${metadata.document_type}`,\n      `Provenance: Synthetic delivery data; hypotheses and recommendations are illustrative, not confirmed events.`,\n      '',\n      cleanSection\n    ].join('\\n');\n\n    output.push({\n      json: {\n        chunk_id: chunkId,\n        document_id: metadata.document_id,\n        title: metadata.title,\n        team: metadata.team,\n        sprint: metadata.sprint === 'null'\n          ? 'All sprints' : metadata.sprint,\n        date: metadata.date,\n        document_type: metadata.document_type,\n        provenance: metadata.provenance,\n        section: heading,\n        chunk_text: chunkText\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        -176
+      ],
+      "id": "7a5e331e-15f8-4920-8c99-f6a13c03723f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const chunks = $input.all();\nconst batchSize = 40;\nconst output = [];\n\nfor (let i = 0; i < chunks.length; i += batchSize) {\n\n  const documents = chunks\n    .slice(i, i + batchSize)\n    .map(item => {\n\n      const chunk = item.json;\n\n      return {\n        _id: chunk.chunk_id,\n        chunk_id: chunk.chunk_id,\n        document_id: chunk.document_id,\n        title: chunk.title,\n        team: chunk.team,\n        sprint: chunk.sprint,\n        date: chunk.date,\n        document_type: chunk.document_type,\n        provenance: chunk.provenance,\n        section: chunk.section,\n        chunk_text: chunk.chunk_text\n      };\n    });\n\n  output.push({\n    json: {\n      batch_number: Math.floor(i / batchSize) + 1,\n      document_count: documents.length,\n      documents: documents\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        -176
+      ],
+      "id": "976ddce1-994d-4acb-a058-1ab498f21969",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://agilepulse-rag-y2nso6p.svc.aped-4627-b74a.pinecone.io/namespaces/agilepulse-v2/documents/upsert",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "pineconeApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Pinecone-Api-Version",
+              "value": "2026-07"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ documents: $json.documents }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        -176
+      ],
+      "id": "a5750916-dcba-4490-a9a9-f906b4ced9d9",
+      "name": "HTTP Request",
+      "credentials": {
+        "pineconeApi": {
+          "id": "bPEvq31FQXfAPx3W",
+          "name": "Pinecone account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dc3fecf7-b0e5-49a6-96e7-620b415ea0d6",
+  "meta": {
+    "instanceId": "14a8feedd039964749271bb8c87dc4c4faf564ca22b4dc626e93710c0360ea03"
+  },
+  "nodeGroups": [],
+  "id": "MeuBI4EDTAZJs3wm",
+  "tags": []
+}
